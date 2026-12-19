@@ -224,7 +224,7 @@ export function craftRelease(
 // every app above, and the /apps pages recommend it first. Its releases ship
 // the same file set minus the macOS CLI, named artcraft-launcher-*.
 export const CRAFT_LAUNCHER_RELEASE: CraftRelease | null = craftRelease(
-  "0.20.3",
+  "0.21.0",
   CRAFT_RELEASE_ASSETS
     .filter((asset) => !asset.file.startsWith("{slug}-cli-"))
     // The launcher's RISC-V binary needs glibc 2.39, including in its tarball.
@@ -236,26 +236,26 @@ export const CRAFT_LAUNCHER_RELEASE: CraftRelease | null = craftRelease(
 
 // Every app must be listed, so a new slug fails the type check until it is.
 export const CRAFT_APP_RELEASES: Record<CraftAppSlug, CraftRelease | null> = {
-  photocraft: craftRelease("0.23.1"),
-  vectorcraft: craftRelease("0.24.1"),
-  filmcraft: craftRelease("0.20.1"),
-  lightcraft: craftRelease("0.21.1"),
-  pdfcraft: craftRelease("0.22.0"),
-  effectcraft: craftRelease("0.25.1"),
+  photocraft: craftRelease("0.24.6"),
+  vectorcraft: craftRelease("0.26.0"),
+  filmcraft: craftRelease("0.21.1"),
+  lightcraft: craftRelease("0.23.0"),
+  pdfcraft: craftRelease("0.23.2"),
+  effectcraft: craftRelease("0.26.0"),
   // AniCraft publishes no web ZIP build yet.
-  anicraft: craftRelease("0.2.1", CRAFT_RELEASE_ASSETS.filter(
+  anicraft: craftRelease("0.3.0", CRAFT_RELEASE_ASSETS.filter(
     (asset) => !asset.file.startsWith("{slug}-web-"),
   )),
-  designcraft: craftRelease("0.21.1"),
-  figcraft: craftRelease("0.18.1"),
-  texturecraft: craftRelease("0.6.1"),
-  materialcraft: craftRelease("0.4.1"),
-  wordcraft: craftRelease("0.19.1"),
-  soundcraft: craftRelease("0.20.1"),
-  deckcraft: craftRelease("0.19.1"),
-  cadcraft: craftRelease("0.20.1"),
-  gridcraft: craftRelease("0.19.1"),
-  "craft-anything": craftRelease("0.6.1"),
+  designcraft: craftRelease("0.22.0"),
+  figcraft: craftRelease("0.21.0"),
+  texturecraft: craftRelease("0.7.4"),
+  materialcraft: craftRelease("0.5.0"),
+  wordcraft: craftRelease("0.21.0"),
+  soundcraft: craftRelease("0.21.0"),
+  deckcraft: craftRelease("0.20.0"),
+  cadcraft: craftRelease("0.22.1"),
+  gridcraft: craftRelease("0.20.0"),
+  "craft-anything": craftRelease("0.7.0"),
 };
 
 export type CraftNightlyRelease = {
@@ -273,4 +273,22 @@ export type CraftNightlyRelease = {
 // newest published nightly prerelease per repository, regardless of its tag name.
 export const CRAFT_NIGHTLY_RELEASES: Partial<
   Record<CraftAppSlug | "artcraft-launcher" | "artcraft", CraftNightlyRelease>
-> = {};
+> = {
+  photocraft: { tag: "v0.24.6-nightly.20261216.49723038103.1.ge7f21abb2042", version: "0.24.6-nightly.20261216.49723038103.1.ge7f21abb2042", flatpak: true, appImage: true },
+  vectorcraft: { tag: "v0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75", version: "0.25.3-nightly.20261210.48490319672.1.gf6f77a6eaf75", flatpak: true, appImage: true },
+  filmcraft: { tag: "v0.21.1-nightly.20261219.50435432980.1.g202fd7dbe1f4", version: "0.21.1-nightly.20261219.50435432980.1.g202fd7dbe1f4", flatpak: true, appImage: true },
+  lightcraft: { tag: "v0.23.0-nightly.20261217.49973865393.1.g2a3e7b9714f3", version: "0.23.0-nightly.20261217.49973865393.1.g2a3e7b9714f3", flatpak: true, appImage: true },
+  pdfcraft: { tag: "v0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60", version: "0.23.2-nightly.20261214.49241633321.1.gcf6d7a863c60", flatpak: true, appImage: true },
+  effectcraft: { tag: "v0.26.0-nightly.20261218.50205958754.1.geabfa177d6ea", version: "0.26.0-nightly.20261218.50205958754.1.geabfa177d6ea", flatpak: true, appImage: true },
+  anicraft: { tag: "v0.3.0-nightly.20261219.50416746352.1.g9426d63b0c0e", version: "0.3.0-nightly.20261219.50416746352.1.g9426d63b0c0e", flatpak: true, appImage: true },
+  designcraft: { tag: "v0.22.0-nightly.20261218.50202687044.1.g017baaa827ee", version: "0.22.0-nightly.20261218.50202687044.1.g017baaa827ee", flatpak: true, appImage: true },
+  figcraft: { tag: "v0.20.0-nightly.20261214.49200257984.1.gd805e400d97a", version: "0.20.0-nightly.20261214.49200257984.1.gd805e400d97a", flatpak: true, appImage: true },
+  texturecraft: { tag: "v0.7.4-nightly.20261219.50452332050.1.g09723ad3c091", version: "0.7.4-nightly.20261219.50452332050.1.g09723ad3c091", flatpak: true, appImage: true },
+  materialcraft: { tag: "v0.5.0-nightly.20261213.49067619405.1.g98c6be8ff8aa", version: "0.5.0-nightly.20261213.49067619405.1.g98c6be8ff8aa", flatpak: true, appImage: true },
+  wordcraft: { tag: "v0.21.0-nightly.20261219.50457510525.1.ge3d2a3428217", version: "0.21.0-nightly.20261219.50457510525.1.ge3d2a3428217", flatpak: true, appImage: true },
+  soundcraft: { tag: "v0.21.0-nightly.20261219.50449383618.1.gf37a63b8ef82", version: "0.21.0-nightly.20261219.50449383618.1.gf37a63b8ef82", flatpak: true, appImage: true },
+  deckcraft: { tag: "v0.20.0-nightly.20261219.50422532092.1.g120de2810902", version: "0.20.0-nightly.20261219.50422532092.1.g120de2810902", flatpak: true, appImage: true },
+  cadcraft: { tag: "v0.22.1-nightly.20261218.50194627600.1.g4a6cf5f5250d", version: "0.22.1-nightly.20261218.50194627600.1.g4a6cf5f5250d", flatpak: true, appImage: true },
+  gridcraft: { tag: "v0.20.0-nightly.20261217.49968391393.1.g8011cdda74a8", version: "0.20.0-nightly.20261217.49968391393.1.g8011cdda74a8", flatpak: true, appImage: true },
+  "craft-anything": { tag: "v0.7.0-nightly.20261219.50460372865.1.g7a7c4017addd", version: "0.7.0-nightly.20261219.50460372865.1.g7a7c4017addd", flatpak: true, appImage: true },
+};
